@@ -1,0 +1,27 @@
+# 화면 비교(TC-43)의 Linux용 기준 이미지를 만든다. Actions 탭에서 직접 실행할 때만 동작한다.
+# 결과 이미지는 자동으로 커밋하지 않는다. 내려받아 눈으로 확인한 뒤 추가한다.
+name: Create Linux Baselines
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  baselines:
+    timeout-minutes: 30
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/setup-node@v4
+      with:
+        node-version: lts/*
+    - name: Install dependencies
+      run: npm ci
+    - name: Install Playwright Browsers
+      run: npx playwright install --with-deps
+    - name: Create baselines from TC-43
+      run: npx playwright test tests/visual.spec.ts -g TC-43 --update-snapshots
+    - uses: actions/upload-artifact@v4
+      with:
+        name: linux-baselines
+        path: tests/visual.spec.ts-snapshots/*-linux.png
+        if-no-files-found: error
+        retention-days: 7
