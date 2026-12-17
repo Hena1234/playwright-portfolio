@@ -58,7 +58,7 @@ npx playwright show-report    # 결과 리포트 보기
 
 `npm run test:slow`는 macOS와 Linux에서 동작하며, 화면 비교 TC(TC-43, 44)는 건너뜁니다. 창을 띄우면 화면이 미세하게 다르게 그려져 기준 이미지와 맞지 않기 때문입니다.
 
-화면 비교 기준 이미지는 현재 macOS용만 있습니다. 다른 OS에서는 TC-43이 첫 실행 때 기준 이미지를 새로 만들면서 실패로 표시됩니다.
+화면 비교 기준 이미지는 macOS용과 Linux용(GitHub Actions)이 있습니다. Windows에서는 TC-43이 첫 실행 때 기준 이미지를 새로 만들면서 실패로 표시됩니다.
 
 ## 최근 실행 결과
 
@@ -152,7 +152,7 @@ npx playwright show-report    # Open the results report
 
 `npm run test:slow` works on macOS and Linux and skips the visual comparison cases (TC-43, 44), because a visible window renders slightly differently from the baseline.
 
-Baseline screenshots currently exist for macOS only. On another OS, the first run of TC-43 creates a new baseline and is reported as a failure.
+Baseline screenshots are included for macOS and Linux (GitHub Actions). On Windows, the first run of TC-43 creates a new baseline and is reported as a failure.
 
 ## Latest Results
 
