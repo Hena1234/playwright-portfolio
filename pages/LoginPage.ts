@@ -5,6 +5,7 @@ export class LoginPage {
   readonly passwordInput: Locator;
   readonly loginButton: Locator;
   readonly errorMessage: Locator;
+  readonly errorCloseButton: Locator;
   readonly usernameErrorIcon: Locator;
   readonly passwordErrorIcon: Locator;
 
@@ -13,6 +14,7 @@ export class LoginPage {
     this.passwordInput = page.getByTestId('password');
     this.loginButton = page.getByTestId('login-button');
     this.errorMessage = page.getByTestId('error');
+    this.errorCloseButton = page.getByTestId('error-button');
     this.usernameErrorIcon = this.errorIconOf(this.usernameInput);
     this.passwordErrorIcon = this.errorIconOf(this.passwordInput);
   }
@@ -25,6 +27,10 @@ export class LoginPage {
     await this.usernameInput.fill(username);
     await this.passwordInput.fill(password);
     await this.loginButton.click();
+  }
+
+  async dismissError() {
+    await this.errorCloseButton.click();
   }
 
   /** 에러 아이콘에는 data-test 속성이 없어, 같은 입력 그룹 안에서 클래스로 찾는다. */

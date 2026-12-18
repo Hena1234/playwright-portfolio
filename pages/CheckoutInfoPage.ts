@@ -10,6 +10,7 @@ export class CheckoutInfoPage {
   readonly lastNameInput: Locator;
   readonly postalCodeInput: Locator;
   readonly continueButton: Locator;
+  readonly cancelButton: Locator;
   readonly errorMessage: Locator;
 
   constructor(page: Page) {
@@ -17,6 +18,7 @@ export class CheckoutInfoPage {
     this.lastNameInput = page.getByTestId('lastName');
     this.postalCodeInput = page.getByTestId('postalCode');
     this.continueButton = page.getByTestId('continue');
+    this.cancelButton = page.getByTestId('cancel');
     this.errorMessage = page.getByTestId('error');
   }
 
@@ -25,5 +27,24 @@ export class CheckoutInfoPage {
     await this.lastNameInput.fill(info.lastName);
     await this.postalCodeInput.fill(info.postalCode);
     await this.continueButton.click();
+  }
+
+  async fill(info: CustomerInfo) {
+    await this.firstNameInput.fill(info.firstName);
+    await this.lastNameInput.fill(info.lastName);
+    await this.postalCodeInput.fill(info.postalCode);
+  }
+
+  /** 입력칸에 실제로 들어간 값 */
+  async readValues(): Promise<CustomerInfo> {
+    return {
+      firstName: await this.firstNameInput.inputValue(),
+      lastName: await this.lastNameInput.inputValue(),
+      postalCode: await this.postalCodeInput.inputValue(),
+    };
+  }
+
+  async cancel() {
+    await this.cancelButton.click();
   }
 }

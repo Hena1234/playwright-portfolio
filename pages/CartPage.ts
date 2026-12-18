@@ -5,10 +5,12 @@ export class CartPage {
 
   readonly items: Locator;
   readonly checkoutButton: Locator;
+  readonly continueShoppingButton: Locator;
 
   constructor(private readonly page: Page) {
     this.items = page.getByTestId('cart-list').getByTestId('inventory-item');
     this.checkoutButton = page.getByTestId('checkout');
+    this.continueShoppingButton = page.getByTestId('continue-shopping');
   }
 
   item(name: string) {
@@ -24,5 +26,9 @@ export class CartPage {
 
   async checkout() {
     await this.checkoutButton.click();
+  }
+
+  async continueShopping() {
+    await this.continueShoppingButton.click();
   }
 }
