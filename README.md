@@ -183,3 +183,7 @@ See the [bug report](bug-reports/TC-44.md) (in Korean) for details. Because the 
 
 <!-- TODO: write in my own words -->
 _Coming soon_
+
+## Related
+
+- [api-testing-postman](https://github.com/Hena1234/api-testing-postman): API testing with Postman and Newman, designed from practice specs, with bug reports
